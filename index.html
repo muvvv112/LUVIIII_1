@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Untuk Luvii ☀️</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#cfe6fb;--peach:#ffe0cf;--cream:#fffaf0;--gold:#b98a2e;--ink:#43365c}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font:500 17px/1.7 Quicksand,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--sky),var(--peach) 70%,var(--cream)) fixed;overflow-x:hidden}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;max-width:520px;margin:auto;padding:40px 22px;text-align:center}
+h1{font:500 2rem/1.25 Fraunces,Georgia,serif}
+.kartu{background:var(--cream);border:2px solid #e6c77a;border-radius:180px 180px 24px 24px;padding:56px 26px 32px;box-shadow:0 18px 40px #6d5a8a2e;width:100%;animation:muncul .7s ease both}
+.kartu h1{font-size:1.4rem;margin-bottom:14px}
+.kartu p+p{margin-top:14px}
+button{font:700 1rem Quicksand,system-ui,sans-serif;color:#fff;background:var(--gold);border:0;border-radius:99px;padding:14px 30px;cursor:pointer;box-shadow:0 8px 20px #b98a2e55}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.matahari{font-size:3rem;width:96px;height:96px;padding:0;background:radial-gradient(#fff3b0,#f4bd45);animation:denyut 2s infinite}
+.awan{position:fixed;font-size:5rem;opacity:.7;animation:layang 9s ease-in-out infinite alternate;pointer-events:none}
+.cahaya{position:fixed;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(#fff8d0,#ffd36b 55%,transparent 72%);animation:sinar 1.8s ease-out forwards;pointer-events:none;z-index:2}
+.jatuh{position:fixed;top:-40px;z-index:3;pointer-events:none;animation:jatuh linear forwards}
+@keyframes muncul{from{opacity:0;transform:translateY(20px)}}
+@keyframes layang{to{transform:translateX(60px)}}
+@keyframes denyut{50%{transform:scale(1.1)}}
+@keyframes sinar{to{transform:scale(40);opacity:0}}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.cahaya,.jatuh{display:none}}
+textarea{width:100%;min-height:120px;margin-top:18px;padding:12px;font:500 16px/1.6 Quicksand,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid #e6c77a;border-radius:14px;resize:vertical}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tirai{position:fixed;top:30%;font-size:12rem;z-index:2;pointer-events:none;animation:buka 1.8s ease-in forwards}
+@keyframes buka{to{transform:translateX(var(--x));opacity:0}}
+@media(prefers-reduced-motion:reduce){.tirai{display:none}}
+</style>
+</head>
+<body>
+<div class="awan" style="top:6%;left:-10px" aria-hidden="true">☁️</div>
+<div class="awan" style="bottom:8%;right:40px" aria-hidden="true">☁️</div>
+<main id="layar" aria-live="polite"></main>
+<script>
+const halaman = [
+ ["Untuk Luvii ☀️", ["Ssst... pagi ini langit bangun lebih awal. Awan digelar jadi karpet, embun dipoles sampai kinclong, matahari pun dandan. Ternyata semua lagi bersiap menyambut satu nama: <b>Luvii</b>. Selamat pagi, Tuan Putri. Pagi yang cantik ini dibuat khusus buat kamu ☀️"], "Buka hadiahmu ✨"],
+ ["Dari hati abang 🤍", ["Hai Luvii, abang mau tanya. Kalau ada sikap abang atau orang di sekitar abang yang bikin Luvi cemburu, apakah Luvi mau langsung cerita ke abang, atau malah dipendam sendiri?"]],
+ ["Dari hati abang 🤍", ["Boleh abang jujur? Ada satu hal yang sering kepikiran di hati abang. Kalau di tengah perjalanan ada seseorang yang bisa mengalihkan hatimu, apakah Luvi akan memilih dia, atau tetap melanjutkan perjalanan bareng abang? Abang nggak bermaksud membatasi adik, cuma ingin tau isi hatimu."]],
+ ["Dari hati abang 🤍", ["Saat abang berjuang buat kita berdua, apakah Luvi bisa menjaga kepercayaan itu, supaya kita benar-benar jalan berdua tanpa orang ketiga?"]],
+ ["Mengenal lebih dalam 🌷", ["Abang orangnya cemburuan, dan abang mau jujur soal itu. Teman-teman Luvi di Roblox, apakah ada yang berteman juga di TikTok dan IG? Abang nggak menuduh, cuma ingin lebih tenang."]],
+ ["Mengenal lebih dalam 🌷", ["Abang bisa belajar mengontrol rasa cemburu itu. Sebelum melangkah ke official, maukah kita saling mengenal dan menerima kekurangan masing-masing? Bukan buru-buru, abang cuma ingin kita benar-benar siap, karena nantinya kondisi kita akan berbeda."]],
+ ["Mengenal lebih dalam 🌷", ["Luv, abang sebenarnya sudah menutup diri, baik di Roblox maupun di RL. Tapi kamu orang lama yang abang kangenin. Energimu menular, bikin abang semangat dan lebih percaya diri. Buat abang, kamu bukan sekadar cantik dan lucu, tapi juga pintar dan percaya diri.", "Abang anggap ini kesempatan terakhir abang untuk melanjutkan perjalanan ini sama kamu. Jadi abang tanya dengan serius: kalau suatu saat Luvi bosan atau ingin berhenti, maukah Luvi jujur bilang ke abang? Abang nggak mau mencurahkan hati ke orang yang sudah tidak menginginkan abang. Kritik dan saran apa pun, abang siap dengar."]],
+ ["", ["Matahari pagi ini agak minder. Soalnya yang paling bersinar lagi baca ucapan ini."], "☀️"],
+ ["", ["<b>Abang menaruh kepercayaan seutuhnya sama Luvi, jadi jangan mengecewakan abang yaa 🤍</b>", "Abang di sini juga mau membantu Luvi untuk menjadi pribadi yang lebih baik, dan membuat Luvi menjadi perempuan yang merasa dihargai, didengar, dan nggak perlu jadi orang lain. Kita belajar dan bertumbuh bareng yaa ✨"]]
+];
+const layar = document.getElementById("layar");
+let i = 0;
+const NOMOR = "6287860083119";
+const label = {1:"Sesi 1A - Soal cemburu",2:"Sesi 1B - Soal perjalanan kita",3:"Sesi 1C - Soal kepercayaan",4:"Sesi 2A - Soal teman",5:"Sesi 2B - Soal menerima kekurangan",6:"Sesi 2C - Pertanyaan terakhir"};
+let jawab = {};
+try { jawab = JSON.parse(localStorage.getItem("jawabanLuvii")) || {}; } catch (e) {}
+function tampil(){
+  const [judul, isi, tombol] = halaman[i];
+  layar.innerHTML = '<section class="kartu">' + (judul ? "<h1>" + judul + "</h1>" : "") + isi.map(t => "<p>" + t + "</p>").join("") + "</section>";
+  if (i === halaman.length - 1) { kirim(); return; }
+  const b = document.createElement("button");
+  b.textContent = tombol || "Lanjut";
+  if (tombol === "☀️") { b.className = "matahari"; b.setAttribute("aria-label", "Buka matahari"); }
+  b.onclick = () => {
+    b.disabled = true;
+    if (tombol === "☀️") { mewah(); setTimeout(maju, 900); } else maju();
+  };
+  if (label[i]) {
+    const n = i, t = document.createElement("textarea");
+    t.placeholder = "Tulis jawaban Luvi di sini (wajib diisi)";
+    t.setAttribute("aria-label", "Jawaban");
+    t.value = jawab[n] || "";
+    b.disabled = !t.value.trim();
+    t.oninput = () => {
+      jawab[n] = t.value;
+      b.disabled = !t.value.trim();
+      try { localStorage.setItem("jawabanLuvii", JSON.stringify(jawab)); } catch (e) {}
+    };
+    layar.firstChild.appendChild(t);
+  }
+  layar.appendChild(b);
+}
+function kirim(){
+  const teks = "Jawaban Luvii 🤍\n\n" + Object.keys(label).map(n =>
+    "*" + label[n] + "*\nPertanyaan: " + halaman[n][1].join("\n") + "\nJawaban: " + (jawab[n] || "").trim()).join("\n\n");
+  const a = document.createElement("a");
+  a.href = "https://wa.me/" + NOMOR + "?text=" + encodeURIComponent(teks);
+  a.textContent = "Kirim jawaban ke abang 💌";
+  a.style.cssText = "background:#1f7a4d;color:#fff;font-weight:700;padding:14px 30px;border-radius:99px;text-decoration:none";
+  layar.appendChild(a);
+}
+function maju(){ i++; tampil(); scrollTo(0, 0); }
+function tambah(kelas, teks, gaya){
+  const e = document.createElement("div");
+  e.className = kelas; e.textContent = teks; e.style.cssText = gaya;
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 6000);
+}
+function mewah(){
+  tambah("tirai", "☁️", "left:0;--x:-100vw");
+  tambah("tirai", "☁️", "right:0;--x:100vw");
+  tambah("cahaya", "", "");
+  for (let n = 0; n < 60; n++)
+    tambah("jatuh", ["✨","🌸","🌼","⭐","🤍"][n % 5], `left:${Math.random()*100}vw;font-size:${14+Math.random()*18}px;animation-duration:${2.5+Math.random()*2}s;animation-delay:${Math.random()}s`);
+}
+tampil();
+</script>
+</body>
+</html>
